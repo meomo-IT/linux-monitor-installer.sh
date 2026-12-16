@@ -88,7 +88,7 @@ ls -lh /var/log/linux-monitor/
 # A valid Slack Incoming Webhook URL.
 # ===========================================
 
-**IF YOUR WOULD LIKE TO UNINSTALL CONFIGURATION**
+# **IF YOUR WOULD LIKE TO UNINSTALL CONFIGURATION**
 
 # Step 1: Cd to Folder linux-monitor-installer.sh
 
