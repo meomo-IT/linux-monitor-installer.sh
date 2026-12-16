@@ -17,7 +17,7 @@ SERVERIPADD=$(ip -4 addr show ens192 | awk '/inet / {print $2}' | cut -d/ -f1)
 send_slack() {
 
     local MESSAGE="$1"
-    local CHANNEL="${2:-${SLACK_CHANNEL}}"
+    local CHANNEL="$SLACK_CHANNEL_URL"
     local USERNAME="${3:-Linux Monitor}"
     local PAYLOAD
 
