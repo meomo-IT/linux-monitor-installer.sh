@@ -1,5 +1,5 @@
 # =============================================
-# **Linux Monitor**
+# Linux Monitor
 
 # Linux Monitor is a Linux server monitoring tool designed to track user activities, including SSH login/logout events, failed login attempts, sudo activities, command execution, and directory navigation (cd).
 
