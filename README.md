@@ -1,4 +1,4 @@
-# ==============================================
+# =============================================
 # Linux Monitor
 
 # Linux Monitor is a Linux server monitoring tool designed to track user activities, including SSH login/logout events, failed login attempts, sudo activities, command execution, and directory navigation (cd).
@@ -107,5 +107,5 @@ chmod +x uninstall-linux-monitor.sh
 
 sudo ./uninstall-linux-monitor.sh
 
-# =====================THE END =========
+# =====================THE END ======================
 
