@@ -1,6 +1,5 @@
 # =============================================
 # Linux Monitor
-
 # Linux Monitor is a Linux server monitoring tool designed to track user activities, including SSH login/logout events, failed login attempts, sudo activities, command execution, and directory navigation (cd).
 
 # The system integrates with Slack to send real-time notifications, helping administrators monitor and audit user activities across Linux servers.
