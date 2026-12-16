@@ -13,7 +13,7 @@
 
 # Clone the source code from GitHub:
 
-git clone https://github.com/meomo-IT/linux-monitor-installer.git
+git clone https://github.com/meomo-IT/linux-monitor-installer.sh.git
 
 # Navigate to the project directory:
 
