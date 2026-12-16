@@ -20,15 +20,16 @@ git clone https://github.com/meomo-IT/linux-monitor-installer.sh.git
 cd linux-monitor-installer
 
 # ===============================================================================
-# Step 2: Configure Slack Webhook
+# Step 2: Configure Slack Webhook and Slack Channel
 
 # Open the Slack environment configuration file:
 
-nano /etc/linux-monitor/slack.env
+nano linux-monitor-installer.sh/config/slack.env
 
-# Update your Slack Webhook URL:
+# Update your Slack Webhook URL and your Slack Channel:
 
-SLACK_WEBHOOK_URL="https://hooks.slack.com/services/YOUR/SLACK/WEBHOOK"
+SLACK_WEBHOOK_URL=""
+SLACK_CHANNEL_URL=""
 
 # Save the file after updating the configuration.
 # =================================================================================
