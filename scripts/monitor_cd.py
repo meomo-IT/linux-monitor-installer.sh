@@ -23,10 +23,25 @@ def load_webhook():
 
 SLACK_WEBHOOK = load_webhook()
 
+def load_slack_channel():
+
+    with open(SLACK_CONFIG, "r") as f:
+
+        for line in f:
+
+            line = line.strip()
+
+            if line.startswith("SLACK_CHANNEL_URL="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+
+    raise RuntimeError("Slack Channel not found")
+
+
+SLACK_CHANNEL = load_slack_channel()
 
 def send_slack(message):
     payload = {
-        "channel": "alerts-linux",
+        "channel": SLACK_CHANNEL,
         "username": "Linux Monitor",
         "text": message,
     }
