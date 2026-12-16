@@ -107,5 +107,5 @@ chmod +x uninstall-linux-monitor.sh
 
 sudo ./uninstall-linux-monitor.sh
 
-# =====================THE END ===================
+# ======THE END ============
 
