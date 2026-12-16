@@ -17,7 +17,7 @@ git clone https://github.com/meomo-IT/linux-monitor-installer.sh.git
 
 # Navigate to the project directory:
 
-cd linux-monitor-installer
+cd linux-monitor-installer.sh
 
 # ===============================================================================
 # Step 2: Configure Slack Webhook and Slack Channel
@@ -88,3 +88,25 @@ ls -lh /var/log/linux-monitor/
 
 # A valid Slack Incoming Webhook URL.
 # ======================================================================================
+
+**IF YOUR WOULD LIKE TO UNINSTALL CONFIGURATION**
+
+# Step 1: Cd to Folder linux-monitor-installer.sh
+
+cd linux-monitor-installer.sh
+
+# Step 2: Grant Execution Permission
+
+# Grant execution permission to the uninstallation script:
+
+chmod +x uninstall-linux-monitor.sh
+
+# Step 3: Run the Uninstallation Script
+
+# Execute the installation script with root privileges:
+
+sudo ./uninstall-linux-monitor.sh
+
+
+# ==================================THE END ===============================================
+
