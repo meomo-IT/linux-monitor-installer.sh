@@ -138,7 +138,7 @@ log "Installing dependencies..."
 
 export DEBIAN_FRONTEND=noninteractive
 
-#apt-get update
+apt-get update
 
 apt-get install -y \
     auditd \
