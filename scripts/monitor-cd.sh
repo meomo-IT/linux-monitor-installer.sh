@@ -5,7 +5,7 @@ if [[ -n "$BASH_VERSION" && $- == *i* ]]; then
 
     if [[ -z "$CD_MONITOR_INITIALIZED" ]]; then
 
-        export CD_MONITOR_INITIALIZED=1
+            CD_MONITOR_INITIALIZED=1
 
         # Preserve original login identity
         export CD_MONITOR_USER="${CD_MONITOR_USER:-${SUDO_USER:-$USER}}"
