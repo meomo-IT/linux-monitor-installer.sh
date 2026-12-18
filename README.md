@@ -81,51 +81,6 @@ The installation script will automatically:
 - Enable and start the monitoring service.
 
 Wait until the installation process finishes and check the output for any errors.
-
-# ===========================================
-
-# Important Note for Debian OS
-
-After installing Linux Monitor on Debian, you need to manually modify the following configuration file:
-
-**File path:**
-
-# Bash
-/etc/profile.d/monitor-cd.sh
-
-
-**Step 1: Open the configuration file:**
-
-# Bash
-sudo nano /etc/profile.d/monitor-cd.sh
-
-
-**Step 2: Locate line 8:**
-
-Original configuration:
-
-# Bash
-export CD_MONITOR_INITIALIZED=1
-
-
-Replace it with:
-
-# Bash
-CD_MONITOR_INITIALIZED=1
-
-
-**Step 3: Save the file and exit.**
-
-**Reason:**
-
-Using `export` makes the `CD_MONITOR_INITIALIZED` variable an environment variable that is inherited by child Bash shells.
-
-This may cause newly created interactive Bash shells to incorrectly detect that CD Monitor has already been initialized, preventing the monitoring initialization process from running again.
-
-By removing `export`, the variable remains local to the current shell and is not inherited by child shells. This allows the CD monitoring initialization process to run correctly in new interactive Bash sessions.
-
-**Note:** This adjustment is specifically required for the Debian installation procedure described above.
-
 # ==========================================
 
 # Verify Installation
