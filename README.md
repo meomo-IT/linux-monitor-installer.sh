@@ -18,13 +18,13 @@ Follow the steps below to install Linux Monitor.
 
 Clone the source code from GitHub:
 
-#bash
+# Bash
 git clone https://github.com/meomo-IT/linux-monitor-installer.sh.git
 
 
 Navigate to the project directory:
 
-bash
+# Bash
 cd linux-monitor-installer.sh
 
 
@@ -34,13 +34,13 @@ cd linux-monitor-installer.sh
 
 Open the Slack environment configuration file:
 
-#bash
+# Bash
 nano config/slack.env
 
 
 Update your Slack Webhook URL and Slack Channel:
 
-#bash
+# Bash
 SLACK_WEBHOOK_URL=""
 SLACK_CHANNEL_URL=""
 
@@ -53,7 +53,7 @@ Save the file after updating the configuration.
 
 Grant execution permission to the installation script:
 
-#bash
+# Bash
 chmod +x install-linux-monitor.sh
 
 
@@ -63,7 +63,7 @@ chmod +x install-linux-monitor.sh
 
 Execute the installation script with root privileges:
 
-#bash
+# Bash
 sudo ./install-linux-monitor.sh
 
 
@@ -90,13 +90,13 @@ After installing Linux Monitor on Debian, you need to manually modify the follow
 
 **File path:**
 
-#bash
+# Bash
 /etc/profile.d/monitor-cd.sh
 
 
 **Step 1: Open the configuration file:**
 
-#bash
+# Bash
 sudo nano /etc/profile.d/monitor-cd.sh
 
 
@@ -104,13 +104,13 @@ sudo nano /etc/profile.d/monitor-cd.sh
 
 Original configuration:
 
-#bash
+# Bash
 export CD_MONITOR_INITIALIZED=1
 
 
 Replace it with:
 
-#bash
+# Bash
 CD_MONITOR_INITIALIZED=1
 
 
@@ -132,19 +132,19 @@ By removing `export`, the variable remains local to the current shell and is not
 
 # Step 6: Check the service status:
 
-#bash
+# Bash
 systemctl status linux-monitor
 
 
 Check whether the audit rules have been loaded:
 
-#bash
+# Bash
 auditctl -l
 
 
 Check Linux Monitor logs:
 
-#bash
+# Bash
 ls -lh /var/log/linux-monitor/
 
 
@@ -165,13 +165,13 @@ If you would like to uninstall Linux Monitor, follow these steps:
 
 **Step 1: Navigate to the project directory:**
 
-#bash
+# Bash
 cd linux-monitor-installer.sh
 
 
 **Step 2: Grant execution permission:**
 
-#bash
+# Bash
 chmod +x uninstall-linux-monitor.sh
 
 
@@ -179,7 +179,7 @@ chmod +x uninstall-linux-monitor.sh
 
 Execute the uninstallation script with root privileges:
 
-#bash
+# Bash
 sudo ./uninstall-linux-monitor.sh
 
 
