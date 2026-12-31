@@ -161,6 +161,17 @@ def process_event(event):
         "/usr/bin/pager",
         "/bin/pager",
         "/usr/bin/clear_console",
+        "/usr/sbin/unix_chkpwd",
+        "/usr/bin/run-parts",
+        "/usr/bin/curl",
+        "/usr/bin/sed",
+        "/usr/bin/tr",
+        "/usr/bin/cut",
+        "/usr/bin/getopt",
+        "/usr/bin/hostname",
+        "/usr/bin/uname",
+        "/usr/bin/date",
+        "/usr/bin/python3.10",
     }
 
 
