@@ -6,6 +6,7 @@ import json
 import time
 import pwd
 import socket
+import subprocess
 import fcntl
 import struct
 import urllib.request
@@ -16,23 +17,21 @@ SLACK_CONFIG = "/etc/linux-monitor/slack.env"
 
 HOSTNAME = socket.gethostname()
 
-def get_interface_ip(interface):
+def get_server_ip():
     try:
-        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        result = subprocess.check_output(
+            ["ip", "-4", "route", "get", "1.1.1.1"],
+            stderr=subprocess.DEVNULL
+        ).decode()
 
-        ip = fcntl.ioctl(
-            sock.fileno(),
-            0x8915,  # SIOCGIFADDR
-            struct.pack('256s', interface[:15].encode('utf-8'))
-        )[20:24]
+        for item in result.split():
+            if item == "src":
+                return result.split()[result.split().index(item) + 1]
 
-        sock.close()
-        return socket.inet_ntoa(ip)
-
-    except OSError:
+    except Exception:
         return "Unknown"
-
-SERVER_IP = get_interface_ip("ens160")
+        
+SERVER_IP = get_server_ip()
 
 def load_webhook():
     with open(SLACK_CONFIG, "r") as f:
