@@ -53,6 +53,60 @@ error() {
 }
 
 # =========================================================
+# CHECK RSYSLOG SERVICE
+# =========================================================
+
+check_rsyslog() {
+
+    log "Checking rsyslog service..."
+
+    # Check rsyslog package
+    if dpkg-query -W -f='${Status}' rsyslog 2>/dev/null \
+        | grep -q "install ok installed"; then
+
+        log "[OK] rsyslog is already installed. Skipping installation."
+
+    else
+
+        log "rsyslog not found. Installing..."
+
+        apt-get install -y rsyslog
+
+        if ! dpkg-query -W -f='${Status}' rsyslog 2>/dev/null \
+            | grep -q "install ok installed"; then
+
+            error "Failed to install rsyslog."
+        fi
+
+        log "[OK] rsyslog installed successfully."
+
+    fi
+
+    # Enable rsyslog service
+    systemctl enable rsyslog.service
+
+    # Start service if inactive
+    if ! systemctl is-active --quiet rsyslog.service; then
+
+        log "Starting rsyslog service..."
+
+        systemctl start rsyslog.service
+
+    fi
+
+    # Verify service
+    if systemctl is-active --quiet rsyslog.service; then
+
+        log "[OK] rsyslog service is running."
+
+    else
+
+        error "rsyslog service failed to start."
+
+    fi
+}
+
+# =========================================================
 # 3. ERROR HANDLER
 # =========================================================
 
@@ -146,6 +200,12 @@ apt-get install -y \
     jq \
     curl \
     python3
+
+# =========================================================
+# CHECK AND INSTALL RSYSLOG
+# =========================================================
+
+check_rsyslog
 
 # =========================================================
 # 9. CREATE DIRECTORIES
