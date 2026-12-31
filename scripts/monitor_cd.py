@@ -8,7 +8,6 @@ import struct
 import urllib.request
 import urllib.parse
 
-
 LOG_FILE = "/var/log/linux-monitor/cd_commands.log"
 SLACK_CONFIG = "/etc/linux-monitor/slack.env"
 
@@ -102,7 +101,7 @@ def process_line(line):
     message = (
         f":file_folder: *LINUX CD COMMAND DETECTED*\n"
         f"*Server Name:* {HOSTNAME}\n"
-        f"Server IP: `{SERVER_IP}`\n"
+        f"*Server IP:* `{SERVER_IP}`\n"
         f"*User:* {username}\n"
         f"*UID:* {uid}\n"
         f"*AUID:* {auid}\n"
